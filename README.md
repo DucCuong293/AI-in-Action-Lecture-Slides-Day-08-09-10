@@ -151,7 +151,7 @@ Mỗi ngày xây trên artifact của ngày trước:
 
 ---
 
-## How to Use
+## How to Use Slides
 
 Mỗi slide deck là một file HTML độc lập, chạy thẳng trên browser — không cần cài thêm server:
 
@@ -169,4 +169,65 @@ open day10/lecture-10.html
 
 ---
 
+## Completed Lab Solutions (Day 08, 09, 10)
+
+Toàn bộ 3 bài Lab đã được hoàn thành 100% với cấu hình chuẩn và báo cáo chi tiết. Để chạy thử nghiệm và kiểm chứng, vui lòng làm theo các hướng dẫn sau:
+
+### 1. Day 08 — Grounded RAG Pipeline
+*   **Mục tiêu:** Xây dựng RAG lai (Hybrid Dense + Sparse) kết hợp RRF để cải thiện độ chính xác và giảm thiểu ảo giác của mô hình ngôn ngữ lớn (OpenAI).
+*   **Cách chạy:**
+    ```bash
+    cd day08/lab
+    pip install -r requirements.txt
+    # Tạo file .env và điền các API Key (OPENAI_API_KEY)
+    python index.py  # Phân đoạn, embed và lưu chỉ mục vào ChromaDB
+    python eval.py   # Chạy đánh giá LLM-as-Judge và xuất scorecard so sánh A/B
+    ```
+*   **Kết quả:** Xem scorecard baseline vs variant và bảng so sánh tại thư mục [day08/lab/results/](file:///e:/VinUni/Lab/AI%20in%20Action%20%E2%80%94%20Lecture%20Slides%20Day%2008%20%C2%B7%2009%20%C2%B7%2010/Lecture-Day-08-09-10/day08/lab/results/).
+
+### 2. Day 09 — Multi-Agent Orchestration
+*   **Mục tiêu:** Chuyển đổi RAG nguyên khối sang kiến trúc Supervisor-Worker điều phối bằng LangGraph kết hợp Mock MCP Server để giải quyết tác vụ phức tạp (hoàn tiền, phân quyền) và quản trị rủi ro khẩn cấp qua Human-in-the-loop (HITL).
+*   **Cách chạy:**
+    ```bash
+    cd day09/lab
+    pip install -r requirements.txt
+    python build_index_day09.py  # Thiết lập collection day09_docs
+    python eval_trace.py         # Chạy 15 câu hỏi kiểm thử và ghi trace log JSON
+    ```
+*   **Báo cáo & Phân tích:**
+    *   Xem thiết kế tại [docs/system_architecture.md](file:///e:/VinUni/Lab/AI%20in%20Action%20%E2%80%94%20Lecture%20Slides%20Day%2008%20%C2%B7%2009%20%C2%B7%2010/Lecture-Day-08-09-10/day09/lab/docs/system_architecture.md).
+    *   Xem vết routing thực tế tại [docs/routing_decisions.md](file:///e:/VinUni/Lab/AI%20in%20Action%20%E2%80%94%20Lecture%20Slides%20Day%2008%20%C2%B7%2009%20%C2%B7%2010/Lecture-Day-08-09-10/day09/lab/docs/routing_decisions.md).
+    *   Xem bảng so sánh định lượng Single vs Multi-agent tại [docs/single_vs_multi_comparison.md](file:///e:/VinUni/Lab/AI%20in%20Action%20%E2%80%94%20Lecture%20Slides%20Day%2008%20%C2%B7%2009%20%C2%B7%2010/Lecture-Day-08-09-10/day09/lab/docs/single_vs_multi_comparison.md).
+    *   Xem báo cáo nhóm & cá nhân tại thư mục [reports/](file:///e:/VinUni/Lab/AI%20in%20Action%20%E2%80%94%20Lecture%20Slides%20Day%2008%20%C2%B7%2009%20%C2%B7%2010/Lecture-Day-08-09-10/day09/lab/reports/).
+
+### 3. Day 10 — Data Ingestion & Data Quality Pipeline
+*   **Mục tiêu:** Thiết lập quy trình ETL nạp dữ liệu sạch vào Vector DB, lọc trùng, chuẩn hóa ngày tháng và email, loại bỏ chính sách cũ theo Date Cutoff động từ Data Contract YAML. Đo đạc freshness SLA và so sánh trước/sau khi bị inject dữ liệu bẩn để chứng minh tính hiệu quả của Data Observability.
+*   **Cách chạy:**
+    ```bash
+    cd day10/lab
+    pip install -r requirements.txt
+    
+    # 1. Chạy pipeline sạch chuẩn:
+    python etl_pipeline.py run --run-id clean-run-final
+    
+    # 2. Chạy thử nghiệm inject dữ liệu bẩn (bỏ qua fix và skip validate):
+    python etl_pipeline.py run --run-id inject-bad --no-refund-fix --skip-validate
+    
+    # 3. Đo đạc freshness và so sánh before/after retrieval:
+    python eval_retrieval.py --out artifacts/eval/before_after_eval.csv
+    python eval_retrieval.py --out artifacts/eval/after_inject_bad.csv
+    
+    # 4. Chạy bộ câu hỏi grading và chạy kiểm tra nhanh tự động:
+    python grading_run.py --out artifacts/eval/grading_run.jsonl
+    python instructor_quick_check.py --manifest artifacts/manifests/manifest_clean-run-final.json
+    ```
+*   **Báo cáo & Phân tích:**
+    *   Xem thiết kế luồng tại [docs/pipeline_architecture.md](file:///e:/VinUni/Lab/AI%20in%20Action%20%E2%80%94%20Lecture%20Slides%20Day%2008%20%C2%B7%2009%20%C2%B7%2010/Lecture-Day-08-09-10/day10/lab/docs/pipeline_architecture.md).
+    *   Xem quy định contract tại [docs/data_contract.md](file:///e:/VinUni/Lab/AI%20in%20Action%20%E2%80%94%20Lecture%20Slides%20Day%2008%20%C2%B7%2009%20%C2%B7%2010/Lecture-Day-08-09-10/day10/lab/docs/data_contract.md).
+    *   Xem hướng dẫn xử lý sự cố tại [docs/runbook.md](file:///e:/VinUni/Lab/AI%20in%20Action%20%E2%80%94%20Lecture%20Slides%20Day%2008%20%C2%B7%2009%20%C2%B7%2010/Lecture-Day-08-09-10/day10/lab/docs/runbook.md).
+    *   Xem số liệu chẩn đoán chi tiết tại [docs/quality_report.md](file:///e:/VinUni/Lab/AI%20in%20Action%20%E2%80%94%20Lecture%20Slides%20Day%2008%20%C2%B7%2009%20%C2%B7%2010/Lecture-Day-08-09-10/day10/lab/docs/quality_report.md).
+
+---
+
 *AI in Action · VinUniversity · 2026*
+

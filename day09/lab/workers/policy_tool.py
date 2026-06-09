@@ -19,6 +19,9 @@ Gọi độc lập để test:
 import os
 import sys
 from typing import Optional
+from dotenv import load_dotenv
+
+load_dotenv(override=True)
 
 WORKER_NAME = "policy_tool_worker"
 
@@ -197,6 +200,35 @@ def run(state: dict) -> dict:
             mcp_result = _call_mcp_tool("get_ticket_info", {"ticket_id": "P1-LATEST"})
             state["mcp_tools_used"].append(mcp_result)
             state["history"].append(f"[{WORKER_NAME}] called MCP get_ticket_info")
+            if mcp_result.get("output"):
+                state["policy_result"]["ticket_info"] = mcp_result["output"]
+
+        # Step 4: Nếu liên quan đến cấp quyền, gọi check_access_permission
+        if needs_tool and any(kw in task.lower() for kw in ["cấp quyền", "access", "level"]):
+            level = 1
+            if "level 3" in task.lower() or "3" in task.lower():
+                level = 3
+            elif "level 2" in task.lower() or "2" in task.lower():
+                level = 2
+            
+            is_emergency = any(kw in task.lower() for kw in ["khẩn cấp", "emergency", "2am", "down"])
+            role = "standard_user"
+            if "contractor" in task.lower():
+                role = "contractor"
+            elif "admin" in task.lower():
+                role = "admin"
+
+            mcp_result = _call_mcp_tool("check_access_permission", {
+                "access_level": level,
+                "requester_role": role,
+                "is_emergency": is_emergency,
+            })
+            state["mcp_tools_used"].append(mcp_result)
+            state["history"].append(f"[{WORKER_NAME}] called MCP check_access_permission")
+            
+            if mcp_result.get("output"):
+                # Ghi đè hoặc bổ sung kết quả
+                state["policy_result"]["access_permission"] = mcp_result["output"]
 
         worker_io["output"] = {
             "policy_applies": policy_result["policy_applies"],

@@ -1,0 +1,135 @@
+{
+  "task": "Tài khoản bị khóa sau bao nhiêu lần đăng nhập sai?",
+  "route_reason": "default route",
+  "risk_high": false,
+  "needs_tool": false,
+  "hitl_triggered": false,
+  "retrieved_chunks": [
+    {
+      "text": "Khách hàng được quyền yêu cầu hoàn tiền khi đáp ứng đủ các điều kiện sau:\n- Sản phẩm bị lỗi do nhà sản xuất, không phải do người dùng.\n- Yêu cầu được gửi trong vòng 7 ngày làm việc kể từ thời điểm xác nhận đơn hàng.\n- Đơn hàng chưa được sử dụng hoặc chưa bị mở seal.",
+      "source": "policy/refund-v4.pdf",
+      "score": 0.6594,
+      "metadata": {
+        "section": "Điều 2: Điều kiện được hoàn tiền",
+        "effective_date": "2026-02-01",
+        "access": "internal",
+        "source": "policy/refund-v4.pdf",
+        "department": "CS"
+      }
+    },
+    {
+      "text": "Q: Tôi quên mật khẩu, phải làm gì?\nA: Truy cập https://sso.company.internal/reset hoặc liên hệ Helpdesk qua ext. 9000. Mật khẩu mới sẽ được gửi qua email công ty trong vòng 5 phút.\n\nQ: Tài khoản bị khóa sau bao nhiêu lần đăng nhập sai?\nA: Tài khoản bị khóa sau 5 lần đăng nhập sai liên tiếp. Để mở khóa, liên hệ IT Helpdesk hoặc tự reset qua portal SSO.",
+      "source": "support/helpdesk-faq.md",
+      "score": 0.6541,
+      "metadata": {
+        "department": "IT",
+        "effective_date": "2026-01-20",
+        "section": "Section 1: Tài khoản và mật khẩu",
+        "access": "internal",
+        "source": "support/helpdesk-faq.md"
+      }
+    },
+    {
+      "text": "Hoàn tiền — Điều kiện áp dụng:\nYêu cầu được gửi trong vòng 7 ngày kể từ thời điểm xác nhận đơn hàng.\n\nNgoại lệ không được hoàn tiền:\n- Sản phẩm thuộc danh mục hàng kỹ thuật số (license key, subscription).\n- Đơn hàng đã áp dụng mã giảm giá đặc biệt theo chương trình khuyến mãi Flash Sale.\n- Sản phẩm đã được kích hoạt hoặc đăng ký tài khoản.",
+      "source": "policy/refund-v4.pdf",
+      "score": 0.6464,
+      "metadata": {
+        "department": "CS",
+        "effective_date": "2026-02-01",
+        "access": "internal",
+        "source": "policy/refund-v4.pdf",
+        "section": "Điều 3: Điều kiện áp dụng và ngoại lệ"
+      }
+    },
+    {
+      "text": "Q: Laptop mới được cấp sau bao lâu khi vào công ty?\nA: Laptop được cấp trong ngày onboarding đầu tiên. Nếu có vấn đề, liên hệ HR hoặc IT Admin.\n\nQ: Laptop bị hỏng phải báo cáo như thế nào?\nA: Tạo ticket P2 hoặc P3 tùy mức độ nghiêm trọng. Mang thiết bị đến IT Room (tầng 3) để kiểm tra.",
+      "source": "support/helpdesk-faq.md",
+      "score": 0.6393,
+      "metadata": {
+        "section": "Section 4: Thiết bị và phần cứng",
+        "source": "support/helpdesk-faq.md",
+        "access": "internal",
+        "department": "IT",
+        "effective_date": "2026-01-20"
+      }
+    },
+    {
+      "text": "CHÍNH SÁCH NGHỈ PHÉP VÀ PHÚC LỢI NHÂN SỰ",
+      "source": "hr/leave-policy-2026.pdf",
+      "score": 0.6318,
+      "metadata": {
+        "section": "General",
+        "access": "internal",
+        "effective_date": "2026-01-01",
+        "department": "HR",
+        "source": "hr/leave-policy-2026.pdf"
+      }
+    }
+  ],
+  "retrieved_sources": [
+    "policy/refund-v4.pdf",
+    "support/helpdesk-faq.md",
+    "hr/leave-policy-2026.pdf"
+  ],
+  "policy_result": {},
+  "mcp_tools_used": [],
+  "final_answer": "Tài khoản bị khóa sau 5 lần đăng nhập sai liên tiếp. Để mở khóa, bạn có thể liên hệ IT Helpdesk hoặc tự reset qua portal SSO [2].",
+  "sources": [
+    "policy/refund-v4.pdf",
+    "support/helpdesk-faq.md",
+    "hr/leave-policy-2026.pdf"
+  ],
+  "confidence": 0.65,
+  "history": [
+    "[supervisor] received task: Tài khoản bị khóa sau bao nhiêu lần đăng nhập sai?",
+    "[supervisor] route=retrieval_worker reason=default route",
+    "[retrieval_worker] retrieved 5 chunks from ['policy/refund-v4.pdf', 'support/helpdesk-faq.md', 'hr/leave-policy-2026.pdf']",
+    "[synthesis_worker] answer generated, confidence=0.65, sources=['policy/refund-v4.pdf', 'support/helpdesk-faq.md', 'hr/leave-policy-2026.pdf']",
+    "[graph] completed in 1544ms"
+  ],
+  "workers_called": [
+    "retrieval_worker",
+    "synthesis_worker"
+  ],
+  "supervisor_route": "retrieval_worker",
+  "latency_ms": 1544,
+  "run_id": "run_20260609_150840",
+  "retrieval_top_k": 5,
+  "worker_io_logs": [
+    {
+      "worker": "retrieval_worker",
+      "input": {
+        "task": "Tài khoản bị khóa sau bao nhiêu lần đăng nhập sai?",
+        "top_k": 5
+      },
+      "output": {
+        "chunks_count": 5,
+        "sources": [
+          "policy/refund-v4.pdf",
+          "support/helpdesk-faq.md",
+          "hr/leave-policy-2026.pdf"
+        ]
+      },
+      "error": null
+    },
+    {
+      "worker": "synthesis_worker",
+      "input": {
+        "task": "Tài khoản bị khóa sau bao nhiêu lần đăng nhập sai?",
+        "chunks_count": 5,
+        "has_policy": false
+      },
+      "output": {
+        "answer_length": 129,
+        "sources": [
+          "policy/refund-v4.pdf",
+          "support/helpdesk-faq.md",
+          "hr/leave-policy-2026.pdf"
+        ],
+        "confidence": 0.65
+      },
+      "error": null
+    }
+  ],
+  "question_id": "q04"
+}

@@ -35,10 +35,15 @@ def _get_embedding_fn():
     """
     # Option A: Sentence Transformers (offline, không cần API key)
     try:
+        import os
+        os.environ["HF_HUB_OFFLINE"] = "1"
+        os.environ["TRANSFORMERS_OFFLINE"] = "1"
         from sentence_transformers import SentenceTransformer
-        model = SentenceTransformer("all-MiniLM-L6-v2")
+        global _embedding_model
+        if '_embedding_model' not in globals():
+            _embedding_model = SentenceTransformer("all-MiniLM-L6-v2")
         def embed(text: str) -> list:
-            return model.encode([text])[0].tolist()
+            return _embedding_model.encode([text])[0].tolist()
         return embed
     except ImportError:
         pass

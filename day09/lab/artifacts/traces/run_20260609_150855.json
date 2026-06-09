@@ -1,0 +1,163 @@
+{
+  "task": "Khách hàng đặt đơn ngày 31/01/2026 và yêu cầu hoàn tiền ngày 07/02/2026. Sản phẩm lỗi nhà sản xuất, chưa kích hoạt, không phải Flash Sale. Được hoàn tiền không?",
+  "route_reason": "task contains policy/access keyword",
+  "risk_high": false,
+  "needs_tool": true,
+  "hitl_triggered": false,
+  "retrieved_chunks": [
+    {
+      "text": "Hoàn tiền — Điều kiện áp dụng:\nYêu cầu được gửi trong vòng 7 ngày kể từ thời điểm xác nhận đơn hàng.\n\nNgoại lệ không được hoàn tiền:\n- Sản phẩm thuộc danh mục hàng kỹ thuật số (license key, subscription).\n- Đơn hàng đã áp dụng mã giảm giá đặc biệt theo chương trình khuyến mãi Flash Sale.\n- Sản phẩm đã được kích hoạt hoặc đăng ký tài khoản.",
+      "source": "policy/refund-v4.pdf",
+      "score": 0.8106,
+      "metadata": {
+        "access": "internal",
+        "effective_date": "2026-02-01",
+        "department": "CS",
+        "source": "policy/refund-v4.pdf",
+        "section": "Điều 3: Điều kiện áp dụng và ngoại lệ"
+      }
+    },
+    {
+      "text": "Khách hàng được quyền yêu cầu hoàn tiền khi đáp ứng đủ các điều kiện sau:\n- Sản phẩm bị lỗi do nhà sản xuất, không phải do người dùng.\n- Yêu cầu được gửi trong vòng 7 ngày làm việc kể từ thời điểm xác nhận đơn hàng.\n- Đơn hàng chưa được sử dụng hoặc chưa bị mở seal.",
+      "source": "policy/refund-v4.pdf",
+      "score": 0.8048,
+      "metadata": {
+        "department": "CS",
+        "effective_date": "2026-02-01",
+        "source": "policy/refund-v4.pdf",
+        "access": "internal",
+        "section": "Điều 2: Điều kiện được hoàn tiền"
+      }
+    },
+    {
+      "text": "Chính sách này áp dụng cho tất cả các đơn hàng được đặt trên hệ thống nội bộ kể từ ngày 01/02/2026.\nCác đơn hàng đặt trước ngày có hiệu lực sẽ áp dụng theo chính sách hoàn tiền phiên bản 3.",
+      "source": "policy/refund-v4.pdf",
+      "score": 0.7647,
+      "metadata": {
+        "access": "internal",
+        "source": "policy/refund-v4.pdf",
+        "section": "Điều 1: Phạm vi áp dụng",
+        "department": "CS",
+        "effective_date": "2026-02-01"
+      }
+    },
+    {
+      "text": "- Hoàn tiền qua phương thức thanh toán gốc: áp dụng trong 100% trường hợp đủ điều kiện.\n- Hoàn tiền qua credit nội bộ (store credit): khách hàng có thể chọn nhận store credit thay thế với giá trị 110% so với số tiền hoàn.",
+      "source": "policy/refund-v4.pdf",
+      "score": 0.7146,
+      "metadata": {
+        "department": "CS",
+        "effective_date": "2026-02-01",
+        "section": "Điều 5: Hình thức hoàn tiền",
+        "source": "policy/refund-v4.pdf",
+        "access": "internal"
+      }
+    },
+    {
+      "text": "1.2 Nghỉ ốm (Sick Leave):\n- Số ngày: 10 ngày/năm có trả lương.\n- Yêu cầu: Thông báo cho Line Manager trước 9:00 sáng ngày nghỉ.\n- Nếu nghỉ trên 3 ngày liên tiếp: Cần giấy tờ y tế từ bệnh viện.\n\n1.3 Nghỉ thai sản:\n- Nghỉ sinh con: 6 tháng theo quy định Luật Lao động.\n- Nghỉ nuôi con nhỏ: 1 tiếng/ngày trong 12 tháng đầu sau sinh.",
+      "source": "hr/leave-policy-2026.pdf",
+      "score": 0.67,
+      "metadata": {
+        "department": "HR",
+        "access": "internal",
+        "effective_date": "2026-01-01",
+        "source": "hr/leave-policy-2026.pdf",
+        "section": "Phần 1: Các loại nghỉ phép"
+      }
+    }
+  ],
+  "retrieved_sources": [
+    "policy/refund-v4.pdf",
+    "hr/leave-policy-2026.pdf"
+  ],
+  "policy_result": {
+    "policy_applies": false,
+    "policy_name": "refund_policy_v4",
+    "exceptions_found": [
+      {
+        "type": "flash_sale_exception",
+        "rule": "Đơn hàng Flash Sale không được hoàn tiền (Điều 3, chính sách v4).",
+        "source": "policy_refund_v4.txt"
+      }
+    ],
+    "source": [
+      "policy/refund-v4.pdf",
+      "hr/leave-policy-2026.pdf"
+    ],
+    "policy_version_note": "Đơn hàng đặt trước 01/02/2026 áp dụng chính sách v3 (không có trong tài liệu hiện tại).",
+    "explanation": "Analyzed via rule-based policy check. TODO: upgrade to LLM-based analysis."
+  },
+  "mcp_tools_used": [],
+  "final_answer": "Khách hàng có thể được hoàn tiền trong trường hợp này. Cụ thể:\n\n1. Sản phẩm lỗi do nhà sản xuất: Đáp ứng điều kiện hoàn tiền [2].\n2. Yêu cầu hoàn tiền được gửi trong vòng 7 ngày kể từ thời điểm xác nhận đơn hàng (31/01/2026 đến 07/02/2026 là 7 ngày): Đáp ứng điều kiện [1].\n3. Sản phẩm chưa kích hoạt: Đáp ứng điều kiện [2].\n4. Đơn hàng không thuộc danh mục Flash Sale: Đáp ứng điều kiện [1].\n\nDo đó, khách hàng đủ điều kiện để được hoàn tiền. [1], [2].",
+  "sources": [
+    "policy/refund-v4.pdf",
+    "hr/leave-policy-2026.pdf"
+  ],
+  "confidence": 0.7,
+  "history": [
+    "[supervisor] received task: Khách hàng đặt đơn ngày 31/01/2026 và yêu cầu hoàn tiền ngày 07/02/2026. Sản phẩ",
+    "[supervisor] route=policy_tool_worker reason=task contains policy/access keyword",
+    "[retrieval_worker] retrieved 5 chunks from ['policy/refund-v4.pdf', 'hr/leave-policy-2026.pdf']",
+    "[policy_tool_worker] policy_applies=False, exceptions=1",
+    "[synthesis_worker] answer generated, confidence=0.7, sources=['policy/refund-v4.pdf', 'hr/leave-policy-2026.pdf']",
+    "[graph] completed in 2708ms"
+  ],
+  "workers_called": [
+    "retrieval_worker",
+    "policy_tool_worker",
+    "synthesis_worker"
+  ],
+  "supervisor_route": "policy_tool_worker",
+  "latency_ms": 2708,
+  "run_id": "run_20260609_150855",
+  "retrieval_top_k": 5,
+  "worker_io_logs": [
+    {
+      "worker": "retrieval_worker",
+      "input": {
+        "task": "Khách hàng đặt đơn ngày 31/01/2026 và yêu cầu hoàn tiền ngày 07/02/2026. Sản phẩm lỗi nhà sản xuất, chưa kích hoạt, không phải Flash Sale. Được hoàn tiền không?",
+        "top_k": 5
+      },
+      "output": {
+        "chunks_count": 5,
+        "sources": [
+          "policy/refund-v4.pdf",
+          "hr/leave-policy-2026.pdf"
+        ]
+      },
+      "error": null
+    },
+    {
+      "worker": "policy_tool_worker",
+      "input": {
+        "task": "Khách hàng đặt đơn ngày 31/01/2026 và yêu cầu hoàn tiền ngày 07/02/2026. Sản phẩm lỗi nhà sản xuất, chưa kích hoạt, không phải Flash Sale. Được hoàn tiền không?",
+        "chunks_count": 5,
+        "needs_tool": true
+      },
+      "output": {
+        "policy_applies": false,
+        "exceptions_count": 1,
+        "mcp_calls": 0
+      },
+      "error": null
+    },
+    {
+      "worker": "synthesis_worker",
+      "input": {
+        "task": "Khách hàng đặt đơn ngày 31/01/2026 và yêu cầu hoàn tiền ngày 07/02/2026. Sản phẩm lỗi nhà sản xuất, chưa kích hoạt, không phải Flash Sale. Được hoàn tiền không?",
+        "chunks_count": 5,
+        "has_policy": true
+      },
+      "output": {
+        "answer_length": 453,
+        "sources": [
+          "policy/refund-v4.pdf",
+          "hr/leave-policy-2026.pdf"
+        ],
+        "confidence": 0.7
+      },
+      "error": null
+    }
+  ],
+  "question_id": "q12"
+}

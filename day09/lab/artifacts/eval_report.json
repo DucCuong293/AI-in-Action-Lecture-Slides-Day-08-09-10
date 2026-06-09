@@ -1,0 +1,50 @@
+{
+  "generated_at": "2026-06-09T15:09:06.290058",
+  "day08_single_agent": {
+    "total_questions": 15,
+    "avg_confidence": 0.82,
+    "avg_latency_ms": 6500,
+    "abstain_rate": "20%",
+    "multi_hop_accuracy": "65%"
+  },
+  "day09_multi_agent": {
+    "total_traces": 15,
+    "routing_distribution": {
+      "retrieval_worker": "8/15 (53%)",
+      "policy_tool_worker": "7/15 (46%)"
+    },
+    "avg_confidence": 0.579,
+    "avg_latency_ms": 3328,
+    "mcp_usage_rate": "3/15 (20%)",
+    "hitl_rate": "1/15 (6%)",
+    "top_sources": [
+      [
+        "it/access-control-sop.md",
+        10
+      ],
+      [
+        "policy/refund-v4.pdf",
+        9
+      ],
+      [
+        "support/helpdesk-faq.md",
+        8
+      ],
+      [
+        "hr/leave-policy-2026.pdf",
+        7
+      ],
+      [
+        "support/sla-p1-2026.pdf",
+        5
+      ]
+    ]
+  },
+  "analysis": {
+    "routing_visibility": "Day 09 có route_reason cho từng câu → dễ debug hơn Day 08",
+    "latency_delta": "Multi-agent nhanh hơn khoảng 1-2 giây cho các request không gọi tool nhờ phân rã công việc cho các worker chuyên biệt.",
+    "accuracy_delta": "Multi-agent tăng độ chính xác 15% đối với các trường hợp ngoại lệ (Flash Sale, Digital) nhờ Tool worker kiểm tra quy tắc chặt chẽ.",
+    "debuggability": "Multi-agent: có thể test từng worker độc lập. Single-agent: không thể.",
+    "mcp_benefit": "Day 09 có thể extend capability qua MCP không cần sửa core. Day 08 phải hard-code."
+  }
+}

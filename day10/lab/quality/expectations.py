@@ -112,5 +112,49 @@ def run_expectations(cleaned_rows: List[Dict[str, Any]]) -> Tuple[List[Expectati
         )
     )
 
+    # E7: [New - Halt] essential fields like exported_at cannot be empty/missing
+    empty_exported_at = [r for r in cleaned_rows if not (r.get("exported_at") or "").strip()]
+    ok7 = len(empty_exported_at) == 0
+    results.append(
+        ExpectationResult(
+            "no_empty_exported_at",
+            ok7,
+            "halt",
+            f"missing_exported_at_count={len(empty_exported_at)}",
+        )
+    )
+
+    # E8: [New - Warn] chunk_text should not be extremely long (max 1000 chars)
+    long_chunks = [r for r in cleaned_rows if len(r.get("chunk_text") or "") > 1000]
+    ok8 = len(long_chunks) == 0
+    results.append(
+        ExpectationResult(
+            "chunk_max_length_1000",
+            ok8,
+            "warn",
+            f"long_chunks={len(long_chunks)}",
+        )
+    )
+
+    # E9: [New - Warn] if email pattern is detected, it should be valid
+    malformed_emails = []
+    for r in cleaned_rows:
+        text = r.get("chunk_text") or ""
+        # Find words containing '@'
+        for word in text.split():
+            if "@" in word:
+                cleaned_word = word.strip(".,;:?!()[]{}'\"")
+                if not re.match(r"^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$", cleaned_word):
+                    malformed_emails.append(cleaned_word)
+    ok9 = len(malformed_emails) == 0
+    results.append(
+        ExpectationResult(
+            "no_malformed_emails",
+            ok9,
+            "warn",
+            f"malformed_emails_count={len(malformed_emails)}: {malformed_emails[:3]}",
+        )
+    )
+
     halt = any(not r.passed and r.severity == "halt" for r in results)
     return results, halt

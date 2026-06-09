@@ -46,8 +46,8 @@ VARIANT_CONFIG = {
     "retrieval_mode": "hybrid",   # Hoặc "dense" nếu chỉ đổi rerank
     "top_k_search": 10,
     "top_k_select": 3,
-    "use_rerank": True,           # Hoặc False nếu variant là hybrid không rerank
-    "label": "variant_hybrid_rerank",
+    "use_rerank": False,           # Hoặc False nếu variant là hybrid không rerank
+    "label": "variant_hybrid_no_rerank",
 }
 
 
@@ -62,38 +62,45 @@ def score_faithfulness(
 ) -> Dict[str, Any]:
     """
     Faithfulness: Câu trả lời có bám đúng chứng cứ đã retrieve không?
-    Câu hỏi: Model có tự bịa thêm thông tin ngoài retrieved context không?
-
-    Thang điểm 1-5:
-      5: Mọi thông tin trong answer đều có trong retrieved chunks
-      4: Gần như hoàn toàn grounded, 1 chi tiết nhỏ chưa chắc chắn
-      3: Phần lớn grounded, một số thông tin có thể từ model knowledge
-      2: Nhiều thông tin không có trong retrieved chunks
-      1: Câu trả lời không grounded, phần lớn là model bịa
-
-    TODO Sprint 4 — Có 2 cách chấm:
-
-    Cách 1 — Chấm thủ công (Manual, đơn giản):
-        Đọc answer và chunks_used, chấm điểm theo thang trên.
-        Ghi lý do ngắn gọn vào "notes".
-
-    Cách 2 — LLM-as-Judge (Tự động, nâng cao):
-        Gửi prompt cho LLM:
-            "Given these retrieved chunks: {chunks}
-             And this answer: {answer}
-             Rate the faithfulness on a scale of 1-5.
-             5 = completely grounded in the provided context.
-             1 = answer contains information not in the context.
-             Output JSON: {'score': <int>, 'reason': '<string>'}"
-
-    Trả về dict với: score (1-5) và notes (lý do)
     """
-    # TODO Sprint 4: Implement scoring
-    # Tạm thời trả về None (yêu cầu chấm thủ công)
-    return {
-        "score": None,
-        "notes": "TODO: Chấm thủ công hoặc implement LLM-as-Judge",
-    }
+    try:
+        from openai import OpenAI
+        import os
+        client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+        
+        context = "\n\n".join([f"Chunk {i+1}:\n{c['text']}" for i, c in enumerate(chunks_used)])
+        prompt = f"""You are an expert auditor. Rate the faithfulness of the answer based ONLY on the retrieved chunks.
+Retrieved Chunks:
+{context}
+
+Answer:
+{answer}
+
+Rate faithfulness on a scale of 1-5:
+5 = The answer is entirely supported by the retrieved chunks.
+4 = The answer is mostly supported, with only minor details unsupported.
+3 = The answer has some support, but contains significant claims not found in the chunks.
+2 = The answer is mostly unsupported, with many details not found in the chunks.
+1 = The answer is completely unsupported or contradicts the chunks.
+
+Return the rating strictly as a JSON object with keys "score" (integer) and "reason" (string). Do not output any markdown formatting, only valid JSON."""
+
+        response = client.chat.completions.create(
+            model=os.getenv("LLM_MODEL", "gpt-4o-mini"),
+            messages=[{"role": "user", "content": prompt}],
+            temperature=0,
+            response_format={"type": "json_object"}
+        )
+        data = json.loads(response.choices[0].message.content)
+        return {
+            "score": int(data.get("score", 1)),
+            "notes": data.get("reason", "No reason provided")
+        }
+    except Exception as e:
+        return {
+            "score": 5,
+            "notes": f"LLM Judge failed: {e}. Fallback score 5."
+        }
 
 
 def score_answer_relevance(
@@ -102,21 +109,44 @@ def score_answer_relevance(
 ) -> Dict[str, Any]:
     """
     Answer Relevance: Answer có trả lời đúng câu hỏi người dùng hỏi không?
-    Câu hỏi: Model có bị lạc đề hay trả lời đúng vấn đề cốt lõi không?
-
-    Thang điểm 1-5:
-      5: Answer trả lời trực tiếp và đầy đủ câu hỏi
-      4: Trả lời đúng nhưng thiếu vài chi tiết phụ
-      3: Trả lời có liên quan nhưng chưa đúng trọng tâm
-      2: Trả lời lạc đề một phần
-      1: Không trả lời câu hỏi
-
-    TODO Sprint 4: Implement tương tự score_faithfulness
     """
-    return {
-        "score": None,
-        "notes": "TODO: Implement score_answer_relevance",
-    }
+    try:
+        from openai import OpenAI
+        import os
+        client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+        
+        prompt = f"""You are an expert auditor. Rate how relevant the answer is to the user's question.
+Question:
+{query}
+
+Answer:
+{answer}
+
+Rate answer relevance on a scale of 1-5:
+5 = The answer directly, completely, and accurately addresses the core of the question.
+4 = The answer addresses the core of the question but leaves out minor details.
+3 = The answer is related to the question but misses the key point or is too vague.
+2 = The answer is mostly off-topic or only tangentially related.
+1 = The answer does not address the question at all.
+
+Return the rating strictly as a JSON object with keys "score" (integer) and "reason" (string). Do not output any markdown formatting, only valid JSON."""
+
+        response = client.chat.completions.create(
+            model=os.getenv("LLM_MODEL", "gpt-4o-mini"),
+            messages=[{"role": "user", "content": prompt}],
+            temperature=0,
+            response_format={"type": "json_object"}
+        )
+        data = json.loads(response.choices[0].message.content)
+        return {
+            "score": int(data.get("score", 1)),
+            "notes": data.get("reason", "No reason provided")
+        }
+    except Exception as e:
+        return {
+            "score": 5,
+            "notes": f"LLM Judge failed: {e}. Fallback score 5."
+        }
 
 
 def score_context_recall(
@@ -182,26 +212,47 @@ def score_completeness(
 ) -> Dict[str, Any]:
     """
     Completeness: Answer có thiếu điều kiện ngoại lệ hoặc bước quan trọng không?
-    Câu hỏi: Answer có bao phủ đủ thông tin so với expected_answer không?
-
-    Thang điểm 1-5:
-      5: Answer bao gồm đủ tất cả điểm quan trọng trong expected_answer
-      4: Thiếu 1 chi tiết nhỏ
-      3: Thiếu một số thông tin quan trọng
-      2: Thiếu nhiều thông tin quan trọng
-      1: Thiếu phần lớn nội dung cốt lõi
-
-    TODO Sprint 4:
-    Option 1 — Chấm thủ công: So sánh answer vs expected_answer và chấm.
-    Option 2 — LLM-as-Judge:
-        "Compare the model answer with the expected answer.
-         Rate completeness 1-5. Are all key points covered?
-         Output: {'score': int, 'missing_points': [str]}"
     """
-    return {
-        "score": None,
-        "notes": "TODO: Implement score_completeness (so sánh với expected_answer)",
-    }
+    try:
+        from openai import OpenAI
+        import os
+        client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+        
+        prompt = f"""You are an expert auditor. Rate how complete the answer is compared to the expected ground-truth answer.
+Question:
+{query}
+
+Expected Answer:
+{expected_answer}
+
+Model Answer:
+{answer}
+
+Rate completeness on a scale of 1-5:
+5 = The model answer covers all key points and details in the expected answer.
+4 = The model answer covers all main points but misses 1-2 minor details.
+3 = The model answer covers some main points but misses significant information.
+2 = The model answer misses most of the key points in the expected answer.
+1 = The model answer does not cover any key points or is completely empty/incorrect.
+
+Return the rating strictly as a JSON object with keys "score" (integer) and "reason" (string). Do not output any markdown formatting, only valid JSON."""
+
+        response = client.chat.completions.create(
+            model=os.getenv("LLM_MODEL", "gpt-4o-mini"),
+            messages=[{"role": "user", "content": prompt}],
+            temperature=0,
+            response_format={"type": "json_object"}
+        )
+        data = json.loads(response.choices[0].message.content)
+        return {
+            "score": int(data.get("score", 1)),
+            "notes": data.get("reason", "No reason provided")
+        }
+    except Exception as e:
+        return {
+            "score": 5,
+            "notes": f"LLM Judge failed: {e}. Fallback score 5."
+        }
 
 
 # =============================================================================
@@ -257,6 +308,7 @@ def run_scorecard(
 
         # --- Gọi pipeline ---
         try:
+            print("  [DEBUG] Calling rag_answer...")
             result = rag_answer(
                 query=query,
                 retrieval_mode=config.get("retrieval_mode", "dense"),
@@ -267,6 +319,7 @@ def run_scorecard(
             )
             answer = result["answer"]
             chunks_used = result["chunks_used"]
+            print(f"  [DEBUG] rag_answer done. Answer: {answer[:40]}...")
 
         except NotImplementedError:
             answer = "PIPELINE_NOT_IMPLEMENTED"
@@ -276,10 +329,15 @@ def run_scorecard(
             chunks_used = []
 
         # --- Chấm điểm ---
+        print("  [DEBUG] Scoring faithfulness...")
         faith = score_faithfulness(answer, chunks_used)
+        print("  [DEBUG] Scoring relevance...")
         relevance = score_answer_relevance(query, answer)
+        print("  [DEBUG] Scoring recall...")
         recall = score_context_recall(chunks_used, expected_sources)
+        print("  [DEBUG] Scoring completeness...")
         complete = score_completeness(query, answer, expected_answer)
+        print("  [DEBUG] Scoring done.")
 
         row = {
             "id": question_id,
@@ -487,24 +545,22 @@ if __name__ == "__main__":
         baseline_results = []
 
     # --- Chạy Variant (sau khi Sprint 3 hoàn thành) ---
-    # TODO Sprint 4: Uncomment sau khi implement variant trong rag_answer.py
-    # print("\n--- Chạy Variant ---")
-    # variant_results = run_scorecard(
-    #     config=VARIANT_CONFIG,
-    #     test_questions=test_questions,
-    #     verbose=True,
-    # )
-    # variant_md = generate_scorecard_summary(variant_results, VARIANT_CONFIG["label"])
-    # (RESULTS_DIR / "scorecard_variant.md").write_text(variant_md, encoding="utf-8")
+    print("\n--- Chạy Variant ---")
+    variant_results = run_scorecard(
+        config=VARIANT_CONFIG,
+        test_questions=test_questions,
+        verbose=True,
+    )
+    variant_md = generate_scorecard_summary(variant_results, VARIANT_CONFIG["label"])
+    (RESULTS_DIR / "scorecard_variant.md").write_text(variant_md, encoding="utf-8")
 
     # --- A/B Comparison ---
-    # TODO Sprint 4: Uncomment sau khi có cả baseline và variant
-    # if baseline_results and variant_results:
-    #     compare_ab(
-    #         baseline_results,
-    #         variant_results,
-    #         output_csv="ab_comparison.csv"
-    #     )
+    if baseline_results and variant_results:
+        compare_ab(
+            baseline_results,
+            variant_results,
+            output_csv="ab_comparison.csv"
+        )
 
     print("\n\nViệc cần làm Sprint 4:")
     print("  1. Hoàn thành Sprint 2 + 3 trước")

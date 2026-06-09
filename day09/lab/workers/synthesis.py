@@ -17,6 +17,9 @@ Gọi độc lập để test:
 """
 
 import os
+from dotenv import load_dotenv
+
+load_dotenv(override=True)
 
 WORKER_NAME = "synthesis_worker"
 
@@ -81,6 +84,29 @@ def _build_context(chunks: list, policy_result: dict) -> str:
         parts.append("\n=== POLICY EXCEPTIONS ===")
         for ex in policy_result["exceptions_found"]:
             parts.append(f"- {ex.get('rule', '')}")
+
+    if policy_result and policy_result.get("access_permission"):
+        perm = policy_result["access_permission"]
+        parts.append("\n=== ACCESS CONTROL DECISION (MCP) ===")
+        parts.append(f"Can grant access level: {perm.get('can_grant')}")
+        parts.append(f"Required approvers: {', '.join(perm.get('required_approvers', []))}")
+        parts.append(f"Emergency override: {perm.get('emergency_override')}")
+        if perm.get("notes"):
+            parts.append(f"Notes: {'; '.join(perm['notes'])}")
+
+    if policy_result and policy_result.get("ticket_info"):
+        tick = policy_result["ticket_info"]
+        parts.append("\n=== JIRA TICKET INFO (MCP) ===")
+        parts.append(f"Ticket ID: {tick.get('ticket_id')}")
+        parts.append(f"Priority: {tick.get('priority')}")
+        parts.append(f"Title: {tick.get('title')}")
+        parts.append(f"Status: {tick.get('status')}")
+        parts.append(f"Assignee: {tick.get('assignee')}")
+        parts.append(f"Created At: {tick.get('created_at')}")
+        parts.append(f"SLA Deadline: {tick.get('sla_deadline')}")
+        if tick.get("escalated"):
+            parts.append(f"Escated: Yes (to {tick.get('escalated_to')})")
+            parts.append(f"Notifications Sent: {', '.join(tick.get('notifications_sent', []))}")
 
     if not parts:
         return "(Không có context)"

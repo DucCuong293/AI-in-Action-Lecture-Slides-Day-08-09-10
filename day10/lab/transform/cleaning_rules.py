@@ -27,6 +27,56 @@ _ISO_DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 _DMY_SLASH = re.compile(r"^(\d{2})/(\d{2})/(\d{4})$")
 
 
+import yaml
+
+def _get_hr_leave_cutoff() -> str:
+    """
+    [Rule Versioning - Distinction] Loads the HR Leave Policy effective date cutoff 
+    dynamically from contracts/data_contract.yaml, preventing hardcoding.
+    """
+    try:
+        contract_path = Path(__file__).resolve().parent.parent / "contracts" / "data_contract.yaml"
+        if contract_path.is_file():
+            with contract_path.open("r", encoding="utf-8") as f:
+                data = yaml.safe_load(f)
+                cutoff = data.get("policy_versioning", {}).get("hr_leave_min_effective_date")
+                if cutoff:
+                    return str(cutoff).strip()
+    except Exception:
+        pass
+    import os
+    return os.environ.get("HR_POLICY_CUTOFF_DATE", "2026-01-01")
+
+
+def _strip_control_characters(text: str) -> str:
+    """
+    [Rule 7] Strips non-printable ASCII control characters and BOM (Byte Order Mark)
+    from chunk texts to prevent encoding/model issues.
+    """
+    text = text.replace("\ufeff", "")
+    return re.sub(r'[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]', '', text)
+
+
+def _normalize_whitespace(text: str) -> str:
+    """
+    [Rule 8] Collapses duplicate vertical/horizontal whitespace while maintaining structural layout.
+    """
+    text = text.replace("\r\n", "\n").replace("\r", "\n")
+    text = re.sub(r'[ \t]+', ' ', text)
+    text = re.sub(r'\n{3,}', '\n\n', text)
+    return text.strip()
+
+
+def _normalize_emails(text: str) -> str:
+    """
+    [Rule 9] Finds email patterns and normalizes them to lowercase for consistency.
+    """
+    def _lowercase_match(match):
+        return match.group(0).lower()
+    email_pattern = r'[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+'
+    return re.sub(email_pattern, _lowercase_match, text)
+
+
 def _norm_text(s: str) -> str:
     return " ".join((s or "").strip().split()).lower()
 
@@ -83,6 +133,8 @@ def clean_rows(
     cleaned: List[Dict[str, Any]] = []
     seq = 0
 
+    hr_cutoff = _get_hr_leave_cutoff()
+
     for raw in rows:
         doc_id = raw.get("doc_id", "")
         text = raw.get("chunk_text", "")
@@ -101,7 +153,7 @@ def clean_rows(
             quarantine.append({**raw, "reason": eff_err, "effective_date_raw": eff_raw})
             continue
 
-        if doc_id == "hr_leave_policy" and eff_norm < "2026-01-01":
+        if doc_id == "hr_leave_policy" and eff_norm < hr_cutoff:
             quarantine.append(
                 {
                     **raw,
@@ -115,13 +167,18 @@ def clean_rows(
             quarantine.append({**raw, "reason": "missing_chunk_text"})
             continue
 
-        key = _norm_text(text)
+        # Áp dụng các quy tắc làm sạch văn bản mới
+        cleaned_text = _strip_control_characters(text)
+        cleaned_text = _normalize_whitespace(cleaned_text)
+        cleaned_text = _normalize_emails(cleaned_text)
+
+        key = _norm_text(cleaned_text)
         if key in seen_text:
             quarantine.append({**raw, "reason": "duplicate_chunk_text"})
             continue
         seen_text.add(key)
 
-        fixed_text = text
+        fixed_text = cleaned_text
         if apply_refund_window_fix and doc_id == "policy_refund_v4":
             if "14 ngày làm việc" in fixed_text:
                 fixed_text = fixed_text.replace(

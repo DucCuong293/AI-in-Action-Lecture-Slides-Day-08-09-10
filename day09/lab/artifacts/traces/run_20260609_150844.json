@@ -1,0 +1,173 @@
+{
+  "task": "Sản phẩm kỹ thuật số (license key) có được hoàn tiền không?",
+  "route_reason": "task contains policy/access keyword",
+  "risk_high": false,
+  "needs_tool": true,
+  "hitl_triggered": false,
+  "retrieved_chunks": [
+    {
+      "text": "Hoàn tiền — Điều kiện áp dụng:\nYêu cầu được gửi trong vòng 7 ngày kể từ thời điểm xác nhận đơn hàng.\n\nNgoại lệ không được hoàn tiền:\n- Sản phẩm thuộc danh mục hàng kỹ thuật số (license key, subscription).\n- Đơn hàng đã áp dụng mã giảm giá đặc biệt theo chương trình khuyến mãi Flash Sale.\n- Sản phẩm đã được kích hoạt hoặc đăng ký tài khoản.",
+      "source": "policy/refund-v4.pdf",
+      "score": 0.6733,
+      "metadata": {
+        "access": "internal",
+        "source": "policy/refund-v4.pdf",
+        "effective_date": "2026-02-01",
+        "department": "CS",
+        "section": "Điều 3: Điều kiện áp dụng và ngoại lệ"
+      }
+    },
+    {
+      "text": "Q: Tôi cần cài phần mềm mới, phải làm gì?\nA: Gửi yêu cầu qua Jira project IT-SOFTWARE. Line Manager phải phê duyệt trước khi IT cài đặt.\n\nQ: Ai chịu trách nhiệm gia hạn license phần mềm?\nA: IT Procurement team quản lý tất cả license. Nhắc nhở sẽ được gửi 30 ngày trước khi hết hạn.",
+      "source": "support/helpdesk-faq.md",
+      "score": 0.6037,
+      "metadata": {
+        "source": "support/helpdesk-faq.md",
+        "department": "IT",
+        "access": "internal",
+        "effective_date": "2026-01-20",
+        "section": "Section 3: Phần mềm và license"
+      }
+    },
+    {
+      "text": "Q: Tôi quên mật khẩu, phải làm gì?\nA: Truy cập https://sso.company.internal/reset hoặc liên hệ Helpdesk qua ext. 9000. Mật khẩu mới sẽ được gửi qua email công ty trong vòng 5 phút.\n\nQ: Tài khoản bị khóa sau bao nhiêu lần đăng nhập sai?\nA: Tài khoản bị khóa sau 5 lần đăng nhập sai liên tiếp. Để mở khóa, liên hệ IT Helpdesk hoặc tự reset qua portal SSO.",
+      "source": "support/helpdesk-faq.md",
+      "score": 0.6028,
+      "metadata": {
+        "source": "support/helpdesk-faq.md",
+        "effective_date": "2026-01-20",
+        "department": "IT",
+        "section": "Section 1: Tài khoản và mật khẩu",
+        "access": "internal"
+      }
+    },
+    {
+      "text": "Q: Laptop mới được cấp sau bao lâu khi vào công ty?\nA: Laptop được cấp trong ngày onboarding đầu tiên. Nếu có vấn đề, liên hệ HR hoặc IT Admin.\n\nQ: Laptop bị hỏng phải báo cáo như thế nào?\nA: Tạo ticket P2 hoặc P3 tùy mức độ nghiêm trọng. Mang thiết bị đến IT Room (tầng 3) để kiểm tra.",
+      "source": "support/helpdesk-faq.md",
+      "score": 0.6012,
+      "metadata": {
+        "access": "internal",
+        "effective_date": "2026-01-20",
+        "source": "support/helpdesk-faq.md",
+        "section": "Section 4: Thiết bị và phần cứng",
+        "department": "IT"
+      }
+    },
+    {
+      "text": "Tài liệu này quy định quy trình cấp phép truy cập vào các hệ thống nội bộ của công ty.\nÁp dụng cho tất cả nhân viên, contractor, và third-party vendor.",
+      "source": "it/access-control-sop.md",
+      "score": 0.5714,
+      "metadata": {
+        "source": "it/access-control-sop.md",
+        "effective_date": "2026-01-01",
+        "section": "Section 1: Phạm vi và mục đích",
+        "access": "internal",
+        "department": "IT Security"
+      }
+    }
+  ],
+  "retrieved_sources": [
+    "policy/refund-v4.pdf",
+    "support/helpdesk-faq.md",
+    "it/access-control-sop.md"
+  ],
+  "policy_result": {
+    "policy_applies": false,
+    "policy_name": "refund_policy_v4",
+    "exceptions_found": [
+      {
+        "type": "flash_sale_exception",
+        "rule": "Đơn hàng Flash Sale không được hoàn tiền (Điều 3, chính sách v4).",
+        "source": "policy_refund_v4.txt"
+      },
+      {
+        "type": "digital_product_exception",
+        "rule": "Sản phẩm kỹ thuật số (license key, subscription) không được hoàn tiền (Điều 3).",
+        "source": "policy_refund_v4.txt"
+      }
+    ],
+    "source": [
+      "policy/refund-v4.pdf",
+      "support/helpdesk-faq.md",
+      "it/access-control-sop.md"
+    ],
+    "policy_version_note": "",
+    "explanation": "Analyzed via rule-based policy check. TODO: upgrade to LLM-based analysis."
+  },
+  "mcp_tools_used": [],
+  "final_answer": "Sản phẩm kỹ thuật số (license key) không được hoàn tiền. Điều này được quy định trong chính sách hoàn tiền, cụ thể là sản phẩm thuộc danh mục hàng kỹ thuật số không đủ điều kiện hoàn tiền. [1]",
+  "sources": [
+    "policy/refund-v4.pdf",
+    "support/helpdesk-faq.md",
+    "it/access-control-sop.md"
+  ],
+  "confidence": 0.51,
+  "history": [
+    "[supervisor] received task: Sản phẩm kỹ thuật số (license key) có được hoàn tiền không?",
+    "[supervisor] route=policy_tool_worker reason=task contains policy/access keyword",
+    "[retrieval_worker] retrieved 5 chunks from ['policy/refund-v4.pdf', 'support/helpdesk-faq.md', 'it/access-control-sop.md']",
+    "[policy_tool_worker] policy_applies=False, exceptions=2",
+    "[synthesis_worker] answer generated, confidence=0.51, sources=['policy/refund-v4.pdf', 'support/helpdesk-faq.md', 'it/access-control-sop.md']",
+    "[graph] completed in 1859ms"
+  ],
+  "workers_called": [
+    "retrieval_worker",
+    "policy_tool_worker",
+    "synthesis_worker"
+  ],
+  "supervisor_route": "policy_tool_worker",
+  "latency_ms": 1859,
+  "run_id": "run_20260609_150844",
+  "retrieval_top_k": 5,
+  "worker_io_logs": [
+    {
+      "worker": "retrieval_worker",
+      "input": {
+        "task": "Sản phẩm kỹ thuật số (license key) có được hoàn tiền không?",
+        "top_k": 5
+      },
+      "output": {
+        "chunks_count": 5,
+        "sources": [
+          "policy/refund-v4.pdf",
+          "support/helpdesk-faq.md",
+          "it/access-control-sop.md"
+        ]
+      },
+      "error": null
+    },
+    {
+      "worker": "policy_tool_worker",
+      "input": {
+        "task": "Sản phẩm kỹ thuật số (license key) có được hoàn tiền không?",
+        "chunks_count": 5,
+        "needs_tool": true
+      },
+      "output": {
+        "policy_applies": false,
+        "exceptions_count": 2,
+        "mcp_calls": 0
+      },
+      "error": null
+    },
+    {
+      "worker": "synthesis_worker",
+      "input": {
+        "task": "Sản phẩm kỹ thuật số (license key) có được hoàn tiền không?",
+        "chunks_count": 5,
+        "has_policy": true
+      },
+      "output": {
+        "answer_length": 192,
+        "sources": [
+          "policy/refund-v4.pdf",
+          "support/helpdesk-faq.md",
+          "it/access-control-sop.md"
+        ],
+        "confidence": 0.51
+      },
+      "error": null
+    }
+  ],
+  "question_id": "q07"
+}
