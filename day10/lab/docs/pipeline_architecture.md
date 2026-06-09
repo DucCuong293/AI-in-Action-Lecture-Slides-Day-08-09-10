@@ -41,11 +41,11 @@ graph TD
 
 | Thành phần | Input | Output | Owner nhóm |
 |------------|-------|--------|--------------|
-| **Ingest** | `data/raw/policy_export_dirty.csv` | List of raw dicts, `run_id` | Nguyễn Văn A |
-| **Transform** | Raw dicts, `data_contract.yaml` | `cleaned_*.csv`, `quarantine_*.csv` | Trần Thị B |
-| **Quality** | Cleaned list | `results` (List of ExpectationResult), `halt` flag | Lê Văn C |
-| **Embed** | `cleaned_*.csv` | Vector index upserted, `embed_prune_removed` log | Trần Thị B |
-| **Monitor** | `manifest_*.json` | Freshness status (PASS/WARN/FAIL), alert payload | Phạm Văn D |
+| **Ingest** | `data/raw/policy_export_dirty.csv` | List of raw dicts, `run_id` | Dương Đức Cường |
+| **Transform** | Raw dicts, `data_contract.yaml` | `cleaned_*.csv`, `quarantine_*.csv` | Đinh Hoàng Nam |
+| **Quality** | Cleaned list | `results` (List of ExpectationResult), `halt` flag | Đinh Hoàng Nam |
+| **Embed** | `cleaned_*.csv` | Vector index upserted, `embed_prune_removed` log | Bùi Hoàng Sơn |
+| **Monitor** | `manifest_*.json` | Freshness status (PASS/WARN/FAIL), alert payload | Ngô Minh Khánh |
 
 ---
 

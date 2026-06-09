@@ -4,10 +4,11 @@
 **Thành viên:**
 | Tên | Vai trò | Email |
 |-----|---------|-------|
-| Nguyễn Văn A | Supervisor Owner | techlead@example.com |
-| Trần Thị B | Worker Owner | retrieval@example.com |
-| Lê Văn C | MCP Owner | eval@example.com |
-| Phạm Văn D | Trace & Docs Owner | doc@example.com |
+| Dương Đức Cường | Tech Lead / Supervisor Owner | duongduccuong@example.com |
+| Đinh Hoàng Nam | Retrieval Owner / Worker Owner | dinhhoangnam@example.com |
+| Bùi Hoàng Sơn | Eval Owner / MCP Owner | buihoangson@example.com |
+| Ngô Minh Khánh | Documentation Owner / Trace & Docs Owner | ngominhkhanh@example.com |
+| Bùi Như Kiệt | Co-developer | buinhukiet@example.com |
 
 **Ngày nộp:** 2026-06-09  
 **Repo:** AI-in-Action-Day-08-09-10  
@@ -90,10 +91,11 @@ Việc phân chia nhiệm vụ cho các Worker chuyên biệt giúp nâng cao t�
 
 | Thành viên | Phần đã làm | Sprint |
 |------------|-------------|--------|
-| Nguyễn Văn A | Thiết kế đồ thị, cài đặt Supervisor routing & HITL node trong `graph.py` | Sprint 1 |
-| Trần Thị B | Triển khai `workers/retrieval.py` và `workers/policy_tool.py` | Sprint 2 |
-| Lê Văn C | Thiết lập MCP Server (`mcp_server.py`) và tích hợp MCP tool calls | Sprint 3 |
-| Phạm Văn D | Viết `eval_trace.py`, thực hiện phân tích so sánh và hoàn thiện các tài liệu báo cáo | Sprint 4 |
+| Dương Đức Cường | Thiết kế đồ thị, cài đặt Supervisor routing & HITL node trong `graph.py` | Sprint 1 |
+| Đinh Hoàng Nam | Triển khai `workers/retrieval.py` và `workers/policy_tool.py` | Sprint 2 |
+| Bùi Hoàng Sơn | Thiết lập MCP Server (`mcp_server.py`) và tích hợp MCP tool calls | Sprint 3 |
+| Bùi Như Kiệt | Hỗ trợ lập trình, kiểm thử luồng Routing và gọi MCP tools | Sprint 3 |
+| Ngô Minh Khánh | Viết `eval_trace.py`, thực hiện phân tích so sánh và hoàn thiện các tài liệu báo cáo | Sprint 4 |
 
 **Điều nhóm làm tốt:**
 Định nghĩa Worker Contracts (Input/Output) rất chi tiết trước khi code, giúp việc ghép nối các node worker vào đồ thị của Supervisor diễn ra trơn tru ngay từ lần chạy đầu tiên.

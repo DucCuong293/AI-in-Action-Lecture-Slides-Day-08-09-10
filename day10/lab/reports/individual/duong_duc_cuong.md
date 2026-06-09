@@ -1,6 +1,7 @@
 # Báo Cáo Cá Nhân — Lab Day 10: Data Pipeline & Data Observability
 
-**Họ và tên:** Nguyễn Văn A  
+**Họ và tên:** Dương Đức Cường  
+**Mã số sinh viên:** 2A202600794  
 **Vai trò trong nhóm:** Ingestion / Raw Owner  
 **Ngày nộp:** 2026-06-09  
 
@@ -15,10 +16,10 @@ Trong bài Lab Day 10, tôi đảm nhiệm vai trò Ingestion / Raw Owner, chị
 - Soạn thảo tài liệu thiết kế kiến trúc hệ thống [docs/pipeline_architecture.md](file:///e:/VinUni/Lab/AI%20in%20Action%20%E2%80%94%20Lecture%20Slides%20Day%2008%20%C2%B7%2009%20%C2%B7%2010/Lecture-Day-08-09-10/day10/lab/docs/pipeline_architecture.md).
 
 **Cách công việc của tôi kết nối với phần của thành viên khác:**
-Tôi là người nhận dữ liệu đầu tiên, gán nhãn chạy (`run_id`) rồi chuyển giao tập dữ liệu thô cho Trần Thị B (Cleaning Owner) làm sạch. Sau đó, tôi nhận lại số liệu từ Trần Thị B và Lê Văn C (Embed Owner) để xuất file manifest tổng kết, giúp Phạm Văn D (Monitoring Owner) chạy kiểm tra freshness SLA.
+Tôi là người nhận dữ liệu đầu tiên, gán nhãn chạy (`run_id`) rồi chuyển giao tập dữ liệu thô cho Đinh Hoàng Nam (Cleaning Owner) làm sạch. Sau đó, tôi nhận lại số liệu từ Đinh Hoàng Nam và Bùi Hoàng Sơn (Embed Owner) để xuất file manifest tổng kết, giúp Ngô Minh Khánh (Monitoring Owner) chạy kiểm tra freshness SLA.
 
 **Bằng chứng:**
-Tôi trực tiếp viết hàm `cmd_run` trong `etl_pipeline.py` và chịu trách nhiệm ghi file manifest JSON.
+Tôi trực tiếp viết hàm `cmd_run` trong `etl_pipeline.py` và chịu trách nhiệm ghi tệp tin manifest JSON.
 
 ---
 
@@ -62,9 +63,9 @@ Tôi đã cập nhật toàn bộ các lời gọi ghi log và manifest trong `e
 *Trước khi sửa:* Log ghi: `quarantine_csv=artifacts\\quarantine\\quarantine_clean-run.csv`
 *Sau khi sửa (từ log `task-906`):*
 ```
-cleaned_csv=artifacts\cleaned\cleaned_clean-run-final.csv
-quarantine_csv=artifacts\quarantine\quarantine_clean-run-final.csv
-manifest_written=artifacts\manifests\manifest_clean-run-final.json
+cleaned_csv=artifacts/cleaned/cleaned_clean-run-final.csv
+quarantine_csv=artifacts/quarantine/quarantine_clean-run-final.csv
+manifest_written=artifacts/manifests/manifest_clean-run-final.json
 ```
 Đường dẫn hiển thị gọn gàng, đồng bộ với đặc tả contract.
 
@@ -82,7 +83,7 @@ Tầng Ingestion của tôi mới chỉ hỗ trợ đọc file CSV tĩnh cục b
 Tôi cung cấp `run_id` và luồng chạy chính. Nếu Ingest layer của tôi bị lỗi, toàn bộ pipeline ETL phía sau sẽ không thể khởi chạy.
 
 **Phần tôi phụ thuộc vào thành viên khác:**
-Tôi cần Trần Thị B và Lê Văn C trả về đúng số lượng record sạch và kết quả validation để đưa vào manifest tổng kết.
+Tôi cần Đinh Hoàng Nam và Bùi Hoàng Sơn trả về đúng số lượng record sạch và kết quả validation để đưa vào manifest tổng kết.
 
 ---
 

@@ -4,10 +4,11 @@
 **Thành viên:**
 | Tên | Vai trò | Email |
 |-----|---------|-------|
-| Nguyễn Văn A | Tech Lead | techlead@example.com |
-| Trần Thị B | Retrieval Owner | retrieval@example.com |
-| Lê Văn C | Eval Owner | eval@example.com |
-| Phạm Văn D | Documentation Owner | doc@example.com |
+| Dương Đức Cường | Tech Lead / Ingestion | duongduccuong@example.com |
+| Đinh Hoàng Nam | Retrieval Owner | dinhhoangnam@example.com |
+| Bùi Hoàng Sơn | Eval Owner | buihoangson@example.com |
+| Ngô Minh Khánh | Documentation Owner | ngominhkhanh@example.com |
+| Bùi Như Kiệt | Co-developer | buinhukiet@example.com |
 
 **Ngày nộp:** 2026-06-09  
 **Repo:** AI-in-Action-Day-08-09-10  
@@ -84,10 +85,11 @@ Variant sử dụng Hybrid Retrieval mang lại hiệu năng vượt trội so v
 
 | Thành viên | Phần đã làm | Sprint |
 |------------|-------------|--------|
-| Nguyễn Văn A | Preprocess, chunking logic trong index.py | Sprint 1 |
-| Trần Thị B | Rerank logic & Hybrid retrieval trong rag_answer.py | Sprint 2, 3 |
-| Lê Văn C | Đánh giá LLM-as-Judge & so sánh A/B trong eval.py | Sprint 4 |
-| Phạm Văn D | Viết tài liệu hệ thống & tổng hợp báo cáo nhóm | Sprint 4 |
+| Dương Đức Cường | Phụ trách Preprocess, chunking logic trong index.py | Sprint 1 |
+| Đinh Hoàng Nam | Phụ trách Dense & Sparse retrieval trong rag_answer.py | Sprint 2 |
+| Bùi Hoàng Sơn | Phụ trách Hybrid RRF & Rerank trong rag_answer.py | Sprint 3 |
+| Bùi Như Kiệt | Phụ trách Đánh giá LLM-as-Judge & so sánh A/B trong eval.py | Sprint 4 |
+| Ngô Minh Khánh | Phụ trách viết tài liệu hệ thống & tổng hợp báo cáo nhóm | Sprint 4 |
 
 **Điều nhóm làm tốt:**
 - Phối hợp nhịp nhàng, chia việc rõ ràng theo sơ đồ vai trò từ slide.

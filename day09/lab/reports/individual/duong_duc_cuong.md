@@ -1,6 +1,7 @@
 # Báo Cáo Cá Nhân — Lab Day 09: Multi-Agent Orchestration
 
-**Họ và tên:** Nguyễn Văn A  
+**Họ và tên:** Dương Đức Cường  
+**Mã số sinh viên:** 2A202600794  
 **Vai trò trong nhóm:** Supervisor Owner  
 **Ngày nộp:** 2026-06-09  
 
@@ -9,13 +10,13 @@
 ## 1. Tôi phụ trách phần nào? (100–150 từ)
 
 Trong dự án Lab Day 09, tôi chịu trách nhiệm chính về việc xây dựng đồ thị điều phối trung tâm và thiết lập cấu trúc luồng đi của dữ liệu. Cụ thể, tôi đã:
-- Triển khai file [graph.py](file:///e:/VinUni/Lab/AI%20in%20Action%20%E2%80%94%20Lecture%20Slides%20Day%2008%20%C2%B7%2009%20%C2%B7%2010/Lecture-Day-08-09-10/day09/lab/graph.py).
+- Triển khai tệp tin [graph.py](file:///e:/VinUni/Lab/AI%20in%20Action%20%E2%80%94%20Lecture%20Slides%20Day%2008%20%C2%B7%2009%20%C2%B7%2010/Lecture-Day-08-09-10/day09/lab/graph.py).
 - Định nghĩa State Schema chia sẻ (`AgentState`) để lưu trữ toàn bộ lịch sử chạy đồ thị, các chunks tìm kiếm, log gọi mcp và cờ quản lý rủi ro.
 - Xây dựng hàm `supervisor_node` để phân loại câu hỏi đầu vào dựa trên từ khóa nghiệp vụ và gán nhãn định tuyến.
 - Thiết lập conditional edges để điều phối luồng xử lý đến `retrieval_worker`, `policy_tool_worker`, và kích hoạt node `human_review` (HITL) khi gặp rủi ro cao.
 
 **Cách công việc của tôi kết nối với phần của thành viên khác:**
-Supervisor của tôi là trái tim của hệ thống. Nó tiếp nhận task từ người dùng, đưa ra quyết định định tuyến chính xác rồi bàn giao trạng thái (State) cho Trần Thị B (Worker Owner) xử lý truy xuất và kiểm tra chính sách, đồng thời tương tác với Lê Văn C (MCP Owner) thông qua Policy Tool để gọi các MCP tools. Kết quả cuối cùng được ghi lại trong trace và bàn giao cho Phạm Văn D (Trace & Docs Owner) phân tích.
+Supervisor của tôi là trái tim của hệ thống. Nó tiếp nhận nhiệm vụ từ người dùng, đưa ra quyết định định tuyến chính xác rồi bàn giao trạng thái (State) cho Đinh Hoàng Nam (Worker Owner) xử lý truy xuất và kiểm tra chính sách, đồng thời tương tác với Bùi Hoàng Sơn (MCP Owner) thông qua Policy Tool để gọi các MCP tools. Kết quả cuối cùng được ghi lại trong trace và bàn giao cho Ngô Minh Khánh (Documentation Owner) phân tích.
 
 **Bằng chứng:**
 Tôi trực tiếp viết các logic định tuyến và cấu trúc đồ thị LangGraph trong `graph.py` với các hàm `supervisor_node` và `human_review_node`.
@@ -107,7 +108,7 @@ Bộ định tuyến của tôi vẫn thuần túy là rule-based, chưa thực 
 Nếu file `graph.py` của tôi không hoạt động hoặc định tuyến sai, toàn bộ hệ thống sẽ bị treo hoặc trả về kết quả không chính xác do gọi sai worker.
 
 **Phần tôi phụ thuộc vào thành viên khác:**
-Tôi cần Trần Thị B hoàn thiện đúng định dạng dữ liệu đầu ra của các worker khớp với Schema của State để đồ thị không bị lỗi runtime Type Error.
+Tôi cần Đinh Hoàng Nam hoàn thiện đúng định dạng dữ liệu đầu ra của các worker khớp với Schema của State để đồ thị không bị lỗi runtime Type Error.
 
 ---
 

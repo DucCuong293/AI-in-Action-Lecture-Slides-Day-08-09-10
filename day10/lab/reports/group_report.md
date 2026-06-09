@@ -4,10 +4,11 @@
 **Thành viên:**
 | Tên | Vai trò (Day 10) | Email |
 |-----|------------------|-------|
-| Nguyễn Văn A | Ingestion / Raw Owner | techlead@example.com |
-| Trần Thị B | Cleaning & Quality Owner | retrieval@example.com |
-| Lê Văn C | Embed & Idempotency Owner | eval@example.com |
-| Phạm Văn D | Monitoring / Docs Owner | doc@example.com |
+| Dương Đức Cường | Ingestion & Raw Owner | duongduccuong@example.com |
+| Đinh Hoàng Nam | Cleaning & Quality Owner | dinhhoangnam@example.com |
+| Bùi Hoàng Sơn | Embed & Idempotency Owner | buihoangson@example.com |
+| Ngô Minh Khánh | Monitoring & Docs Owner | ngominhkhanh@example.com |
+| Bùi Như Kiệt | Co-developer | buinhukiet@example.com |
 
 **Ngày nộp:** 2026-06-09  
 **Repo:** AI-in-Action-Day-08-09-10  
